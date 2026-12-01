@@ -8,6 +8,15 @@
 
 ---
 
+## 🌐 公開サイト
+
+**[ISHIKEN LEXICON を開く（GitHub Pages） →](https://kentaro-oishi-c3creators.github.io/ishiken-lexicon/)**
+
+- **公開URL**：https://kentaro-oishi-c3creators.github.io/ishiken-lexicon/
+- **自動デプロイ**：`main` ブランチへの Push で [GitHub Actions](.github/workflows/deploy.yml) がプライバシー監査・静的ビルド・GitHub Pages への反映を自動実行します。
+
+---
+
 ## 主な特徴
 
 - **白を基調としたギャラリーデザイン + ライト／ダーク切替**
@@ -16,31 +25,13 @@
 - **多軸フィルタ & 即時検索（`/` または `Cmd/Ctrl + K`）**
   - カテゴリ別（人生・探究 / 認知・自己モデル / AI・技術・変革 / 事業・創造）
   - 成立区分別（独自命名 / 既存概念の独自発展 / 独自解釈・再定義 / 構造比喩・モデル）
-- **概念の星座マップ（Concept Constellation）**：言葉同士のつながりをSVGネットワークで可視化
+- **概念の星座マップ（Concept Constellation）**：言葉同士のつながりを SVG ネットワークで可視化
 - **偶然の出会い（Touch then Watch）& 概念の化学反応（Concept Fusion）**：ランダムな1語や2語の掛け合わせから新しい問いを発見
 - **公開前確認・編集キュレーションパネル**：未確認の概念（`FMP`、`AII`、`V2B`、`CAITEN`、`ORIGAMI`、`Application Factory`）をデフォルト表示から除外しつつ、ローカルで確認可能
 
 ---
 
-## ローカルでの起動・検証
-
-```bash
-# 依存パッケージのインストール
-npm install
-
-# 開発サーバー起動 (http://localhost:3000)
-npm run dev
-
-# 非公開情報混入チェック
-npm run audit:privacy
-
-# 静的サイトビルド (out/ へ出力)
-npm run build
-```
-
----
-
-## 新しい概念の追加・編集手順
+## 新しい概念の追加・更新方法
 
 概念データは [`src/data/concepts.ts`](src/data/concepts.ts) の配列 `CONCEPTS` で一元管理されています。
 
@@ -72,7 +63,7 @@ npm run build
 }
 ```
 
-3. ファイルを保存すると、ギャラリーカード・辞典一覧・検索・星座マップ・ランダム遭遇のすべてに自動で反映されます。
+3. `main` ブランチへコミット＆プッシュすると、公開サイトのギャラリーカード・辞典一覧・検索・星座マップ・ランダム遭遇に自動で反映されます。
 
 ### 公開前確認リスト（`pending-review.ts`）からの昇格方法
 - [`src/data/pending-review.ts`](src/data/pending-review.ts) にある要確認概念（`FMP`, `AII`, `V2B`, `CAITEN`, `ORIGAMI`, `Application Factory`）のうち、表記や公開範囲が確定したものは、内容を編集して `src/data/concepts.ts` へ移し、`status: "published"` にしてください。
@@ -80,29 +71,27 @@ npm run build
 
 ---
 
-## GitHub 公開・ホスティング手順
+## ローカルで起動・開発する場合
 
-### 推奨リポジトリ名とホスティング構成
-既存の `kentaro-oishi-c3creators` のリポジトリ命名規則（`jarvis-companion`, `deer-empire-nara`, `lumen-analytics` 等）に合わせて、以下の新規パブリックリポジトリを推奨します。
+手元で編集内容やプレビューを確認したい場合は、以下を実行してください。
 
-- **推奨リポジトリ名**: `kentaro-oishi-c3creators/ishiken-lexicon`
-- **推奨ホスティング**: **GitHub Pages**（静的エクスポート `output: "export"` 対応済み・`.github/workflows/deploy.yml` 同梱）または **Vercel**
+```bash
+# 依存パッケージのインストール
+npm install
 
-### GitHub Pages での公開手順
-1. [`REVIEW_CHECKLIST.md`](REVIEW_CHECKLIST.md) とアプリ上の「公開前確認」パネルで公開内容を確認する。
-2. 機械チェックを実行する：
-   ```bash
-   npm run audit:privacy
-   npm run build
-   ```
-3. GitHub で新規パブリックリポジトリ `kentaro-oishi-c3creators/ishiken-lexicon` を作成し、ローカルからプッシュする：
-   ```bash
-   git add .
-   git commit -m "feat: initial release of ISHIKEN LEXICON"
-   gh repo create kentaro-oishi-c3creators/ishiken-lexicon --public --source=. --remote=origin --push
-   ```
-4. GitHub リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定すると、`.github/workflows/deploy.yml` により自動でビルド＆デプロイされます。
-   - 公開URL: `https://kentaro-oishi-c3creators.github.io/ishiken-lexicon/`
+# 開発サーバー起動 (http://localhost:3000)
+npm run dev
 
-### Vercel を使う場合
-- `vercel` に接続してデプロイする場合、`NEXT_PUBLIC_BASE_PATH` は未設定（ルート `/`）のまま静的出力 `out/` または Next.js としてそのまま公開できます。
+# 非公開情報混入チェック
+npm run audit:privacy
+
+# 静的サイトビルド (out/ へ出力)
+npm run build
+```
+
+---
+
+## ホスティング構成
+
+- **GitHub Pages（現在の公開先）**：Next.js の静的エクスポート（`output: "export"`）と [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) により、`main` ブランチ更新時に自動配信されます。
+- **Vercel を使う場合**：`NEXT_PUBLIC_BASE_PATH` は未設定（ルート `/`）のまま静的出力 `out/` または Next.js としてそのまま公開できます。
