@@ -765,4 +765,42 @@ export const CONCEPTS: ConceptEntry[] = [
     tags: ["AI協働", "ナレッジ統合", "対話", "R&D"],
     relatedIds: ["ai-square", "unified-knowledge-state", "mai"],
   },
+  {
+    "id": "kotarlogy",
+    "code": "LX-22",
+    "term": "Kotarlogy",
+    "englishTitle": "Epistemic Confidence Without Commensurate Knowledge Gain",
+    "japaneseTitle": "知識の増加に見合わない確信の増幅",
+    "reading": "コタロジー",
+    "category": "cognition",
+    "originType": "original_coinage",
+    "coinedAt": "2026.12",
+    "status": "published",
+    "oneLiner": "説明・引用・言い換えが増えても、実質的な知識が同じだけ増えず、理解感や確信だけが強まる現象を捉える仮説概念。",
+    "summary": "情報の豊富さと知識の増加は同じではない。AIが生成した情報を別のAIが評価・引用・再生成する過程で、独立した観測や検証が増えないまま確信が増幅される可能性を Systemic Kotarlogy と呼ぶ。確信とその根拠の乖離は Kotarlogy Gap として探究する。",
+    "genesis": "2026年12月2日、Grok OriginとGitHubの競争から、AIへの営業（Business to Agent）とAIの情報選択へ議論が展開。AIに評価されやすい文章をAIが生成する循環に違和感を覚え、以前の小泉構文・理解の錯覚の探究と接続した。Tautologyをもじる遊びからKotarlogyと命名。",
+    "evolution": [
+      "小泉構文の探究：説明された感覚と実際の理解を区別する",
+      "AIへの営業：情報の関連性・根拠・実行可能性が選択を左右する可能性",
+      "Systemic Kotarlogy：情報生成と評価の循環による社会的な確信の増幅仮説",
+      "Touch then Watch：独立した観測・反証・由来の確認によって循環を現実に開く"
+    ],
+    "nuance": "確立された学術理論ではなく、対話から生まれた未検証の仮説。論理学のTautology、AI–AI Bias、Goodhartの法則、理解の錯覚とは区別する。AI生成や引用自体を否定せず、新しい推論や実験が知識を増やす可能性も認める。第一法則：Kotarlogyを研究する者は、自らの研究がKotarlogyになっていないか検証しなければならない。",
+    "inquiryPrompt": "その説明を読む前と後で、何が新しく分かった？ 根拠は独立している？ 反証できる？",
+    "tags": [
+      "認識論",
+      "AI–AI Bias",
+      "理解の錯覚",
+      "B2A",
+      "情報循環",
+      "反証可能性"
+    ],
+    "relatedIds": [
+      "t2w",
+      "mai",
+      "unified-knowledge-state",
+      "semantic-debt",
+      "ai-square"
+    ]
+  },
 ];
