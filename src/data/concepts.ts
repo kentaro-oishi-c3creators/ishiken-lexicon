@@ -803,4 +803,43 @@ export const CONCEPTS: ConceptEntry[] = [
       "ai-square"
     ]
   },
+  {
+    "id": "cross-layer-thinking",
+    "code": "LX-23",
+    "term": "Cross-layer Thinking (CLT)",
+    "englishTitle": "Cross-layer Thinking",
+    "japaneseTitle": "階層横断思考",
+    "reading": "クロスレイヤー・シンキング",
+    "category": "technology",
+    "originType": "reinterpretation",
+    "coinedAt": "2026.12.09",
+    "status": "published",
+    "oneLiner": "経営・事業・現場・技術の階層を双方向に往復し、戦略と実装を一貫させ、実践から戦略を更新する思考様式。",
+    "summary": "異なる抽象度や組織階層を双方向に往復し、それぞれの目的・制約・因果関係を理解することで、戦略から実装までの一貫性を形成するとともに、実践から得られた知識によって上位の戦略や前提を更新する。複数分野の知識を融合して新たな価値を生むFMP（Fusioning Multipotentialite）の横方向の発想と、抽象と具体を往復する縦方向の発想は相補的である。",
+    "genesis": "2026年12月9日、技術・現場・経営の話が分断されることへの違和感から、AIドリブンな組織変革にはそれらを一気通貫で接続する思考が必要だと考え、対話の中で命名した。",
+    "evolution": [
+      "技術・現場・経営の個別最適への違和感",
+      "FMPとの接続：分野横断の融合と階層横断の翻訳",
+      "経営目的から業務・意味・データ・実装への落とし込みと、その逆向きの検証",
+      "AIを活用した組織学習：実践結果による戦略更新"
+    ],
+    "nuance": "すべての専門性を一人で持つことや、トップダウンの徹底を意味しない。役割間の翻訳、実測、反証、権限、責任、インセンティブの整合が必要。AIは翻訳の負担を下げ得るが、目的や価値の正しさを保証しない。既存の類似表現の世界初を主張せず、独自の意味づけとして扱う。",
+    "inquiryPrompt": "その経営目標は、現場のどの行動・データ・技術に結びつく？ 現場の観測が前提を否定したら、経営判断をどう更新する？",
+    "tags": [
+      "組織変革",
+      "抽象と具体",
+      "経営",
+      "AI協働",
+      "フィードバック",
+      "FMP"
+    ],
+    "relatedIds": [
+      "utb",
+      "transformation-architect",
+      "unified-knowledge-state",
+      "t2w",
+      "kotarlogy"
+    ],
+    "featured": true
+  },
 ];
